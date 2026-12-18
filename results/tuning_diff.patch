@@ -1,0 +1,30 @@
+--- /home/wazuh-user/wids-capstone/configs/wids_capstone_rules_v1_untuned.xml	2026-12-02 11:39:53.862797555 +0000
++++ /home/wazuh-user/wids-capstone/configs/wids_capstone_rules_v2_tuned.xml	2026-12-02 11:52:56.833347706 +0000
+@@ -1,9 +1,10 @@
+ <group name="wireless,wids_capstone,local,">
+ 
+-  <!-- 100200: Deauth flood (v1 untuned: fires on any count, used to demonstrate Stretch Goal 1) -->
++  <!-- 100200: Deauth flood (v2 tuned: requires count >= 20 to eliminate benign roaming/cleanup noise) -->
+   <rule id="100200" level="7">
+     <decoded_as>wids-capstone</decoded_as>
+     <field name="event">^deauth_flood$</field>
++    <field name="count" type="pcre2">^([2-9]\d|\d{3,})$</field>
+     <description>WIDS: Deauth flood detected on BSSID $(bssid) (ch=$(channel), count=$(count), src=$(srcmac))</description>
+     <mitre>
+       <id>T1498</id>
+@@ -12,6 +13,15 @@
+     <group>wids_dos,wids_bssid_threat,</group>
+   </rule>
+ 
++  <!-- 100206: Benign low-count deauth noise suppressed (count < 20, level 0) -->
++  <rule id="100206" level="0">
++    <decoded_as>wids-capstone</decoded_as>
++    <field name="event">^deauth_flood$</field>
++    <field name="count" type="pcre2">^([0-9]|1[0-9])$</field>
++    <description>WIDS: Benign low-count deauth noise suppressed on BSSID $(bssid) (count=$(count))</description>
++    <group>wids_noise_suppressed,</group>
++  </rule>
++
+   <!-- 100201: Unknown / unauthorized BSSID -->
+   <rule id="100201" level="8">
+     <decoded_as>wids-capstone</decoded_as>

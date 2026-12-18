@@ -1,0 +1,8 @@
+=== OBSERVED MITRE FIELDS IN live_alerts.jsonl ===
+rule=100200 | lvl=7 | host=widsensor-frunzaverde | mitre={'id': ['T1498', 'T1695.003'], 'tactic': ['Impact'], 'technique': ['Network Denial of Service']}
+rule=100201 | lvl=8 | host=widsensor-frunzaverde | mitre=None
+rule=100202 | lvl=12 | host=widsensor-frunzaverde | mitre=None
+rule=100203 | lvl=5 | host=widsensor-frunzaverde | mitre=None
+rule=100204 | lvl=9 | host=widsensor-frunzaverde | mitre={'id': ['T1562.001'], 'tactic': ['Defense Evasion'], 'technique': ['Disable or Modify Tools']}
+rule=100210 | lvl=12 | host=widsensor-frunzaverde | mitre={'id': ['T1498', 'T1695.003'], 'tactic': ['Impact'], 'technique': ['Network Denial of Service']}
+rule=100211 | lvl=13 | host=widsensor-frunzaverde | mitre={'id': ['T1557.004', 'T1498'], 'tactic': ['Impact'], 'technique': ['Network Denial of Service']}

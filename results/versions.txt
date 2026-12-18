@@ -1,0 +1,11 @@
+=== WAZUH INFO ===
+WAZUH_VERSION="v4.14.8"
+WAZUH_REVISION="rc2"
+WAZUH_TYPE="server"
+=== OS ===
+VERSION="2023"
+PRETTY_NAME="Amazon Linux 2023.12.20260917"
+=== KERNEL ===
+6.1.186-228.374.amzn2023.x86_64
+=== PYTHON ===
+Python 3.9.25

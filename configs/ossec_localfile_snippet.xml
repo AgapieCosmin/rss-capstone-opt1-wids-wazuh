@@ -1,0 +1,10 @@
+
+</ossec_config>
+
+<!-- WIDS Capstone Option 1 watched log -->
+<ossec_config>
+  <localfile>
+    <log_format>syslog</log_format>
+    <location>/var/log/wids-capstone.log</location>
+  </localfile>
+</ossec_config>

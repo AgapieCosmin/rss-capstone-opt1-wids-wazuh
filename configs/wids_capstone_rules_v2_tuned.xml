@@ -1,0 +1,100 @@
+<group name="wireless,wids_capstone,local,">
+
+  <!-- 100200: Deauth flood (v2 tuned: requires count >= 20 to eliminate benign roaming/cleanup noise) -->
+  <rule id="100200" level="7">
+    <decoded_as>wids-capstone</decoded_as>
+    <field name="event">^deauth_flood$</field>
+    <field name="count" type="pcre2">^([2-9]\d|\d{3,})$</field>
+    <description>WIDS: Deauth flood detected on BSSID $(bssid) (ch=$(channel), count=$(count), src=$(srcmac))</description>
+    <mitre>
+      <id>T1498</id>
+      <id>T1695.003</id>
+    </mitre>
+    <group>wids_dos,wids_bssid_threat,</group>
+  </rule>
+
+  <!-- 100206: Benign low-count deauth noise suppressed (count < 20, level 0) -->
+  <rule id="100206" level="0">
+    <decoded_as>wids-capstone</decoded_as>
+    <field name="event">^deauth_flood$</field>
+    <field name="count" type="pcre2">^([0-9]|1[0-9])$</field>
+    <description>WIDS: Benign low-count deauth noise suppressed on BSSID $(bssid) (count=$(count))</description>
+    <group>wids_noise_suppressed,</group>
+  </rule>
+
+  <!-- 100201: Unknown / unauthorized BSSID -->
+  <rule id="100201" level="8">
+    <decoded_as>wids-capstone</decoded_as>
+    <field name="event">^unknown_bssid$</field>
+    <description>WIDS: Unknown BSSID $(bssid) advertising SSID $(ssid) (ch=$(channel), sec=$(sec))</description>
+    <mitre>
+      <id>T1669</id>
+    </mitre>
+    <group>wids_rogue,wids_bssid_threat,</group>
+  </rule>
+
+  <!-- 100202: Authorized SSID with security mismatch (downgrade / Evil Twin indicator) -->
+  <rule id="100202" level="12">
+    <decoded_as>wids-capstone</decoded_as>
+    <field name="event">^ssid_security_mismatch$</field>
+    <description>WIDS: Security mismatch on SSID $(ssid) from BSSID $(bssid) (sec=$(sec), ch=$(channel))</description>
+    <mitre>
+      <id>T1557.004</id>
+    </mitre>
+    <group>wids_rogue,wids_bssid_threat,</group>
+  </rule>
+
+  <!-- 100203: Unexpected channel change (no dedicated MITRE ATT&CK technique) -->
+  <rule id="100203" level="5">
+    <decoded_as>wids-capstone</decoded_as>
+    <field name="event">^channel_change$</field>
+    <description>WIDS: Channel change detected on BSSID $(bssid) (SSID $(ssid), new ch=$(channel))</description>
+    <group>wids_anomaly,wids_bssid_threat,</group>
+  </rule>
+
+  <!-- 100204: Sensor offline / visibility loss -->
+  <rule id="100204" level="9">
+    <decoded_as>wids-capstone</decoded_as>
+    <field name="event">^sensor_offline$</field>
+    <description>WIDS: Wireless sensor offline (status=$(status))</description>
+    <mitre>
+      <id>T1562.001</id>
+    </mitre>
+    <group>wids_health,</group>
+  </rule>
+
+  <!-- 100205: Benign periodic sensor heartbeat (silent, level 0) -->
+  <rule id="100205" level="0">
+    <decoded_as>wids-capstone</decoded_as>
+    <field name="event">^heartbeat$</field>
+    <description>WIDS: Sensor heartbeat OK</description>
+    <group>wids_health,</group>
+  </rule>
+
+  <!-- 100210: Correlation 1 - Sustained deauth flood on the same BSSID -->
+  <rule id="100210" level="12" frequency="5" timeframe="60">
+    <if_matched_sid>100200</if_matched_sid>
+    <same_field>bssid</same_field>
+    <description>WIDS: Sustained deauth flood on BSSID $(bssid) - possible Wi-Fi DoS</description>
+    <mitre>
+      <id>T1498</id>
+      <id>T1695.003</id>
+    </mitre>
+    <group>wids_dos,wids_correlation,</group>
+  </rule>
+
+  <!-- 100211: Correlation 2 - Different event types on the same BSSID within 120s -->
+  <rule id="100211" level="13" frequency="2" timeframe="120">
+    <if_group>wids_bssid_threat</if_group>
+    <if_matched_group>wids_bssid_threat</if_matched_group>
+    <same_field>bssid</same_field>
+    <different_field>event</different_field>
+    <description>WIDS: Multi-stage correlated Wi-Fi threat on BSSID $(bssid) (latest=$(event))</description>
+    <mitre>
+      <id>T1557.004</id>
+      <id>T1498</id>
+    </mitre>
+    <group>wids_correlation,</group>
+  </rule>
+
+</group>

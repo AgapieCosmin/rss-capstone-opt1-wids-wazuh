@@ -1,0 +1,13 @@
+=== CLEANUP PROOF (2026-12-18 15:48:45 UTC) ===
+--- 1. Custom decoder, rules, and watched log removed ---
+ls: cannot access '/var/ossec/etc/decoders/wids_capstone_decoder.xml': No such file or directory
+ls: cannot access '/var/ossec/etc/rules/wids_capstone_rules.xml': No such file or directory
+ls: cannot access '/var/log/wids-capstone.log': No such file or directory
+--- 2. Reference removed from /var/ossec/etc/ossec.conf ---
+CLEAN: no wids-capstone entries in ossec.conf
+--- 3. Configuration syntax test ---
+SYNTAX OK
+--- 4. Restart & service status ---
+active
+active
+active

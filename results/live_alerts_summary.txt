@@ -1,0 +1,29 @@
+=== LIVE ALERTS CAPTURED IN alerts.json: 19 total ===
+2026-12-02T11:55:33.977+0000 | rule=100201 | lvl=8 | host=widsensor-frunzaverde | event=unknown_bssid | bssid=AA:10:20:30:40:01 | WIDS: Unknown BSSID AA:10:20:30:40:01 advertising SSID Free_Campus_WiFi (ch=1, sec=OPEN)
+2026-12-02T11:55:33.977+0000 | rule=100202 | lvl=12 | host=widsensor-frunzaverde | event=ssid_security_mismatch | bssid=AA:10:20:30:40:02 | WIDS: Security mismatch on SSID eduroam from BSSID AA:10:20:30:40:02 (sec=OPEN, ch=11)
+2026-12-02T11:55:33.977+0000 | rule=100203 | lvl=5 | host=widsensor-frunzaverde | event=channel_change | bssid=AA:10:20:30:40:03 | WIDS: Channel change detected on BSSID AA:10:20:30:40:03 (SSID UPB-Lab, new ch=6)
+2026-12-02T11:55:33.977+0000 | rule=100200 | lvl=7 | host=widsensor-frunzaverde | event=deauth_flood | bssid=BB:20:30:40:50:01 | WIDS: Deauth flood detected on BSSID BB:20:30:40:50:01 (ch=6, count=110, src=11:22:33:44:55:01)
+2026-12-02T11:55:35.975+0000 | rule=100200 | lvl=7 | host=widsensor-frunzaverde | event=deauth_flood | bssid=BB:20:30:40:50:01 | WIDS: Deauth flood detected on BSSID BB:20:30:40:50:01 (ch=6, count=130, src=11:22:33:44:55:01)
+2026-12-02T11:55:35.975+0000 | rule=100200 | lvl=7 | host=widsensor-frunzaverde | event=deauth_flood | bssid=BB:20:30:40:50:01 | WIDS: Deauth flood detected on BSSID BB:20:30:40:50:01 (ch=6, count=120, src=11:22:33:44:55:01)
+2026-12-02T11:55:37.977+0000 | rule=100200 | lvl=7 | host=widsensor-frunzaverde | event=deauth_flood | bssid=BB:20:30:40:50:01 | WIDS: Deauth flood detected on BSSID BB:20:30:40:50:01 (ch=6, count=150, src=11:22:33:44:55:01)
+2026-12-02T11:55:37.977+0000 | rule=100200 | lvl=7 | host=widsensor-frunzaverde | event=deauth_flood | bssid=BB:20:30:40:50:01 | WIDS: Deauth flood detected on BSSID BB:20:30:40:50:01 (ch=6, count=140, src=11:22:33:44:55:01)
+2026-12-02T11:55:39.983+0000 | rule=100202 | lvl=12 | host=widsensor-frunzaverde | event=ssid_security_mismatch | bssid=CC:30:40:50:60:01 | WIDS: Security mismatch on SSID eduroam from BSSID CC:30:40:50:60:01 (sec=OPEN, ch=11)
+2026-12-02T11:55:39.983+0000 | rule=100201 | lvl=8 | host=widsensor-frunzaverde | event=unknown_bssid | bssid=CC:30:40:50:60:01 | WIDS: Unknown BSSID CC:30:40:50:60:01 advertising SSID eduroam (ch=11, sec=OPEN)
+2026-12-02T11:56:01.999+0000 | rule=100204 | lvl=9 | host=widsensor-frunzaverde | event=sensor_offline | bssid=none | WIDS: Wireless sensor offline (status=heartbeat_timeout_15s)
+2026-12-02T11:57:44.133+0000 | rule=100200 | lvl=7 | host=widsensor-frunzaverde | event=deauth_flood | bssid=BB:20:30:40:50:02 | WIDS: Deauth flood detected on BSSID BB:20:30:40:50:02 (ch=6, count=110, src=11:22:33:44:55:02)
+2026-12-02T11:57:46.136+0000 | rule=100200 | lvl=7 | host=widsensor-frunzaverde | event=deauth_flood | bssid=BB:20:30:40:50:02 | WIDS: Deauth flood detected on BSSID BB:20:30:40:50:02 (ch=6, count=120, src=11:22:33:44:55:02)
+2026-12-02T11:57:50.147+0000 | rule=100200 | lvl=7 | host=widsensor-frunzaverde | event=deauth_flood | bssid=BB:20:30:40:50:02 | WIDS: Deauth flood detected on BSSID BB:20:30:40:50:02 (ch=6, count=130, src=11:22:33:44:55:02)
+2026-12-02T11:57:52.146+0000 | rule=100200 | lvl=7 | host=widsensor-frunzaverde | event=deauth_flood | bssid=BB:20:30:40:50:02 | WIDS: Deauth flood detected on BSSID BB:20:30:40:50:02 (ch=6, count=140, src=11:22:33:44:55:02)
+2026-12-02T11:57:56.147+0000 | rule=100210 | lvl=12 | host=widsensor-frunzaverde | event=deauth_flood | bssid=BB:20:30:40:50:02 | WIDS: Sustained deauth flood on BSSID BB:20:30:40:50:02 - possible Wi-Fi DoS
+2026-12-02T11:57:58.153+0000 | rule=100200 | lvl=7 | host=widsensor-frunzaverde | event=deauth_flood | bssid=BB:20:30:40:50:02 | WIDS: Deauth flood detected on BSSID BB:20:30:40:50:02 (ch=6, count=160, src=11:22:33:44:55:02)
+2026-12-02T11:58:02.153+0000 | rule=100201 | lvl=8 | host=widsensor-frunzaverde | event=unknown_bssid | bssid=CC:30:40:50:60:02 | WIDS: Unknown BSSID CC:30:40:50:60:02 advertising SSID eduroam (ch=11, sec=OPEN)
+2026-12-02T11:58:04.154+0000 | rule=100211 | lvl=13 | host=widsensor-frunzaverde | event=ssid_security_mismatch | bssid=CC:30:40:50:60:02 | WIDS: Multi-stage correlated Wi-Fi threat on BSSID CC:30:40:50:60:02 (latest=ssid_security_mismatch)
+
+=== COUNTS BY RULE ID ===
+  rule 100200: 10
+  rule 100201: 3
+  rule 100202: 2
+  rule 100203: 1
+  rule 100204: 1
+  rule 100210: 1
+  rule 100211: 1

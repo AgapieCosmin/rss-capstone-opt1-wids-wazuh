@@ -1,0 +1,264 @@
+=== TEST 1: Verificare SSID extras corect + Corelare 100211 (frequency=2) ===
+Starting wazuh-logtest v4.14.8
+Type one log per line
+
+
+** Wazuh-Logtest: WARNING: Mitre Technique ID 'T1669' not found in database.
+
+**Phase 1: Completed pre-decoding.
+	full event: 'Dec  2 13:25:01 widsensor-frunzaverde WIDS_CAP: event=unknown_bssid bssid=DE:AD:BE:EF:00:09 ssid=UPB-Lab channel=11 count=0 sec=OPEN srcmac=none status=ok'
+	timestamp: 'Dec  2 13:25:01'
+	hostname: 'widsensor-frunzaverde'
+	program_name: 'WIDS_CAP'
+
+**Phase 2: Completed decoding.
+	name: 'wids-capstone'
+	bssid: 'DE:AD:BE:EF:00:09'
+	channel: '11'
+	count: '0'
+	event: 'unknown_bssid'
+	sec: 'OPEN'
+	srcmac: 'none'
+	ssid: 'UPB-Lab'
+	status: 'ok'
+
+**Phase 3: Completed filtering (rules).
+	id: '100201'
+	level: '8'
+	description: 'WIDS: Unknown BSSID DE:AD:BE:EF:00:09 advertising SSID UPB-Lab (ch=11, sec=OPEN)'
+	groups: '['wireless', 'wids_capstone', 'local', 'wids_rogue', 'wids_bssid_threat']'
+	firedtimes: '1'
+	mail: 'False'
+**Alert to be generated.
+
+
+** Wazuh-Logtest: WARNING: Mitre Technique ID 'T1557.004' not found in database.
+
+**Phase 1: Completed pre-decoding.
+	full event: 'Dec  2 13:25:10 widsensor-frunzaverde WIDS_CAP: event=ssid_security_mismatch bssid=DE:AD:BE:EF:00:09 ssid=eduroam channel=11 count=0 sec=OPEN srcmac=none status=ok'
+	timestamp: 'Dec  2 13:25:10'
+	hostname: 'widsensor-frunzaverde'
+	program_name: 'WIDS_CAP'
+
+**Phase 2: Completed decoding.
+	name: 'wids-capstone'
+	bssid: 'DE:AD:BE:EF:00:09'
+	channel: '11'
+	count: '0'
+	event: 'ssid_security_mismatch'
+	sec: 'OPEN'
+	srcmac: 'none'
+	ssid: 'eduroam'
+	status: 'ok'
+
+**Phase 3: Completed filtering (rules).
+	id: '100211'
+	level: '13'
+	description: 'WIDS: Multi-stage correlated Wi-Fi threat on BSSID DE:AD:BE:EF:00:09 (latest=ssid_security_mismatch)'
+	groups: '['wireless', 'wids_capstone', 'local', 'wids_correlation']'
+	firedtimes: '1'
+	frequency: '2'
+	mail: 'True'
+	mitre.id: '['T1557.004', 'T1498']'
+	mitre.tactic: '['Impact']'
+	mitre.technique: '['Network Denial of Service']'
+**Alert to be generated.
+
+
+=== TEST 2: Masurare prag Corelare 100210 (frequency=5, trimitem 6 evenimente) ===
+Starting wazuh-logtest v4.14.8
+Type one log per line
+
+
+** Wazuh-Logtest: WARNING: Mitre Technique ID 'T1695.003' not found in database.
+
+**Phase 1: Completed pre-decoding.
+	full event: 'Dec  2 13:26:01 widsensor-frunzaverde WIDS_CAP: event=deauth_flood bssid=AA:BB:CC:DD:EE:01 ssid=eduroam channel=6 count=120 sec=WPA2 srcmac=11:22:33:44:55:66 status=ok'
+	timestamp: 'Dec  2 13:26:01'
+	hostname: 'widsensor-frunzaverde'
+	program_name: 'WIDS_CAP'
+
+**Phase 2: Completed decoding.
+	name: 'wids-capstone'
+	bssid: 'AA:BB:CC:DD:EE:01'
+	channel: '6'
+	count: '120'
+	event: 'deauth_flood'
+	sec: 'WPA2'
+	srcmac: '11:22:33:44:55:66'
+	ssid: 'eduroam'
+	status: 'ok'
+
+**Phase 3: Completed filtering (rules).
+	id: '100200'
+	level: '7'
+	description: 'WIDS: Deauth flood detected on BSSID AA:BB:CC:DD:EE:01 (ch=6, count=120, src=11:22:33:44:55:66)'
+	groups: '['wireless', 'wids_capstone', 'local', 'wids_dos', 'wids_bssid_threat']'
+	firedtimes: '1'
+	mail: 'False'
+	mitre.id: '['T1498', 'T1695.003']'
+	mitre.tactic: '['Impact']'
+	mitre.technique: '['Network Denial of Service']'
+**Alert to be generated.
+
+
+** Wazuh-Logtest: WARNING: Mitre Technique ID 'T1695.003' not found in database.
+
+**Phase 1: Completed pre-decoding.
+	full event: 'Dec  2 13:26:02 widsensor-frunzaverde WIDS_CAP: event=deauth_flood bssid=AA:BB:CC:DD:EE:01 ssid=eduroam channel=6 count=120 sec=WPA2 srcmac=11:22:33:44:55:66 status=ok'
+	timestamp: 'Dec  2 13:26:02'
+	hostname: 'widsensor-frunzaverde'
+	program_name: 'WIDS_CAP'
+
+**Phase 2: Completed decoding.
+	name: 'wids-capstone'
+	bssid: 'AA:BB:CC:DD:EE:01'
+	channel: '6'
+	count: '120'
+	event: 'deauth_flood'
+	sec: 'WPA2'
+	srcmac: '11:22:33:44:55:66'
+	ssid: 'eduroam'
+	status: 'ok'
+
+**Phase 3: Completed filtering (rules).
+	id: '100200'
+	level: '7'
+	description: 'WIDS: Deauth flood detected on BSSID AA:BB:CC:DD:EE:01 (ch=6, count=120, src=11:22:33:44:55:66)'
+	groups: '['wireless', 'wids_capstone', 'local', 'wids_dos', 'wids_bssid_threat']'
+	firedtimes: '2'
+	mail: 'False'
+	mitre.id: '['T1498', 'T1695.003']'
+	mitre.tactic: '['Impact']'
+	mitre.technique: '['Network Denial of Service']'
+**Alert to be generated.
+
+
+** Wazuh-Logtest: WARNING: Mitre Technique ID 'T1695.003' not found in database.
+
+**Phase 1: Completed pre-decoding.
+	full event: 'Dec  2 13:26:03 widsensor-frunzaverde WIDS_CAP: event=deauth_flood bssid=AA:BB:CC:DD:EE:01 ssid=eduroam channel=6 count=120 sec=WPA2 srcmac=11:22:33:44:55:66 status=ok'
+	timestamp: 'Dec  2 13:26:03'
+	hostname: 'widsensor-frunzaverde'
+	program_name: 'WIDS_CAP'
+
+**Phase 2: Completed decoding.
+	name: 'wids-capstone'
+	bssid: 'AA:BB:CC:DD:EE:01'
+	channel: '6'
+	count: '120'
+	event: 'deauth_flood'
+	sec: 'WPA2'
+	srcmac: '11:22:33:44:55:66'
+	ssid: 'eduroam'
+	status: 'ok'
+
+**Phase 3: Completed filtering (rules).
+	id: '100200'
+	level: '7'
+	description: 'WIDS: Deauth flood detected on BSSID AA:BB:CC:DD:EE:01 (ch=6, count=120, src=11:22:33:44:55:66)'
+	groups: '['wireless', 'wids_capstone', 'local', 'wids_dos', 'wids_bssid_threat']'
+	firedtimes: '3'
+	mail: 'False'
+	mitre.id: '['T1498', 'T1695.003']'
+	mitre.tactic: '['Impact']'
+	mitre.technique: '['Network Denial of Service']'
+**Alert to be generated.
+
+
+** Wazuh-Logtest: WARNING: Mitre Technique ID 'T1695.003' not found in database.
+
+**Phase 1: Completed pre-decoding.
+	full event: 'Dec  2 13:26:04 widsensor-frunzaverde WIDS_CAP: event=deauth_flood bssid=AA:BB:CC:DD:EE:01 ssid=eduroam channel=6 count=120 sec=WPA2 srcmac=11:22:33:44:55:66 status=ok'
+	timestamp: 'Dec  2 13:26:04'
+	hostname: 'widsensor-frunzaverde'
+	program_name: 'WIDS_CAP'
+
+**Phase 2: Completed decoding.
+	name: 'wids-capstone'
+	bssid: 'AA:BB:CC:DD:EE:01'
+	channel: '6'
+	count: '120'
+	event: 'deauth_flood'
+	sec: 'WPA2'
+	srcmac: '11:22:33:44:55:66'
+	ssid: 'eduroam'
+	status: 'ok'
+
+**Phase 3: Completed filtering (rules).
+	id: '100200'
+	level: '7'
+	description: 'WIDS: Deauth flood detected on BSSID AA:BB:CC:DD:EE:01 (ch=6, count=120, src=11:22:33:44:55:66)'
+	groups: '['wireless', 'wids_capstone', 'local', 'wids_dos', 'wids_bssid_threat']'
+	firedtimes: '4'
+	mail: 'False'
+	mitre.id: '['T1498', 'T1695.003']'
+	mitre.tactic: '['Impact']'
+	mitre.technique: '['Network Denial of Service']'
+**Alert to be generated.
+
+
+** Wazuh-Logtest: WARNING: Mitre Technique ID 'T1695.003' not found in database.
+
+**Phase 1: Completed pre-decoding.
+	full event: 'Dec  2 13:26:05 widsensor-frunzaverde WIDS_CAP: event=deauth_flood bssid=AA:BB:CC:DD:EE:01 ssid=eduroam channel=6 count=120 sec=WPA2 srcmac=11:22:33:44:55:66 status=ok'
+	timestamp: 'Dec  2 13:26:05'
+	hostname: 'widsensor-frunzaverde'
+	program_name: 'WIDS_CAP'
+
+**Phase 2: Completed decoding.
+	name: 'wids-capstone'
+	bssid: 'AA:BB:CC:DD:EE:01'
+	channel: '6'
+	count: '120'
+	event: 'deauth_flood'
+	sec: 'WPA2'
+	srcmac: '11:22:33:44:55:66'
+	ssid: 'eduroam'
+	status: 'ok'
+
+**Phase 3: Completed filtering (rules).
+	id: '100210'
+	level: '12'
+	description: 'WIDS: Sustained deauth flood on BSSID AA:BB:CC:DD:EE:01 - possible Wi-Fi DoS'
+	groups: '['wireless', 'wids_capstone', 'local', 'wids_dos', 'wids_correlation']'
+	firedtimes: '1'
+	frequency: '5'
+	mail: 'True'
+	mitre.id: '['T1498', 'T1695.003']'
+	mitre.tactic: '['Impact']'
+	mitre.technique: '['Network Denial of Service']'
+**Alert to be generated.
+
+
+** Wazuh-Logtest: WARNING: Mitre Technique ID 'T1695.003' not found in database.
+
+**Phase 1: Completed pre-decoding.
+	full event: 'Dec  2 13:26:06 widsensor-frunzaverde WIDS_CAP: event=deauth_flood bssid=AA:BB:CC:DD:EE:01 ssid=eduroam channel=6 count=120 sec=WPA2 srcmac=11:22:33:44:55:66 status=ok'
+	timestamp: 'Dec  2 13:26:06'
+	hostname: 'widsensor-frunzaverde'
+	program_name: 'WIDS_CAP'
+
+**Phase 2: Completed decoding.
+	name: 'wids-capstone'
+	bssid: 'AA:BB:CC:DD:EE:01'
+	channel: '6'
+	count: '120'
+	event: 'deauth_flood'
+	sec: 'WPA2'
+	srcmac: '11:22:33:44:55:66'
+	ssid: 'eduroam'
+	status: 'ok'
+
+**Phase 3: Completed filtering (rules).
+	id: '100200'
+	level: '7'
+	description: 'WIDS: Deauth flood detected on BSSID AA:BB:CC:DD:EE:01 (ch=6, count=120, src=11:22:33:44:55:66)'
+	groups: '['wireless', 'wids_capstone', 'local', 'wids_dos', 'wids_bssid_threat']'
+	firedtimes: '5'
+	mail: 'False'
+	mitre.id: '['T1498', 'T1695.003']'
+	mitre.tactic: '['Impact']'
+	mitre.technique: '['Network Denial of Service']'
+**Alert to be generated.
+

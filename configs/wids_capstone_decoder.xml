@@ -1,0 +1,51 @@
+<decoder name="wids-capstone">
+  <program_name>^WIDS_CAP$</program_name>
+</decoder>
+
+<decoder name="wids-cap-fields">
+  <parent>wids-capstone</parent>
+  <regex type="pcre2">\bevent=([A-Za-z0-9_]+)</regex>
+  <order>event</order>
+</decoder>
+
+<decoder name="wids-cap-fields">
+  <parent>wids-capstone</parent>
+  <regex type="pcre2">\bbssid=([0-9A-Fa-f:]+|none)</regex>
+  <order>bssid</order>
+</decoder>
+
+<decoder name="wids-cap-fields">
+  <parent>wids-capstone</parent>
+  <regex type="pcre2">\bssid=([^\s]+)</regex>
+  <order>ssid</order>
+</decoder>
+
+<decoder name="wids-cap-fields">
+  <parent>wids-capstone</parent>
+  <regex type="pcre2">\bchannel=(\d+|none)</regex>
+  <order>channel</order>
+</decoder>
+
+<decoder name="wids-cap-fields">
+  <parent>wids-capstone</parent>
+  <regex type="pcre2">\bcount=(\d+)</regex>
+  <order>count</order>
+</decoder>
+
+<decoder name="wids-cap-fields">
+  <parent>wids-capstone</parent>
+  <regex type="pcre2">\bsec=([A-Za-z0-9_-]+)</regex>
+  <order>sec</order>
+</decoder>
+
+<decoder name="wids-cap-fields">
+  <parent>wids-capstone</parent>
+  <regex type="pcre2">\bsrcmac=([0-9A-Fa-f:]+|none)</regex>
+  <order>srcmac</order>
+</decoder>
+
+<decoder name="wids-cap-fields">
+  <parent>wids-capstone</parent>
+  <regex type="pcre2">\bstatus=([A-Za-z0-9_-]+)</regex>
+  <order>status</order>
+</decoder>

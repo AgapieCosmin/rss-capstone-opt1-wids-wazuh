@@ -1,0 +1,53 @@
+=== WIDS REGRESSION REPORT: AFTER_TUNING_V2 (48 test cases) ===
+STATUS ID   CATEGORY               EXPECTED   ACTUAL     LVL  DESCRIPTION
+---------------------------------------------------------------------------------------------------------
+PASS   T01  malicious_single       100200     100200     7    Deauth flood at exact threshold boundary (count=20)
+PASS   T02  malicious_single       100200     100200     7    Deauth flood medium burst (count=45)
+PASS   T03  malicious_single       100200     100200     7    Deauth flood 3-digit count (count=100)
+PASS   T04  malicious_single       100200     100200     7    Deauth flood heavy burst (count=250)
+PASS   T05  malicious_single       100200     100200     7    Deauth flood high burst (count=512)
+PASS   T06  malicious_single       100201     100201     8    Unknown BSSID open rogue AP
+PASS   T07  malicious_single       100201     100201     8    Unknown BSSID WPA2 rogue AP
+PASS   T08  malicious_single       100201     100201     8    Unknown BSSID impersonating lab name
+PASS   T09  malicious_single       100201     100201     8    Unknown BSSID on 5GHz channel
+PASS   T10  malicious_single       100202     100202     12   Security mismatch eduroam OPEN
+PASS   T11  malicious_single       100202     100202     12   Security mismatch UPB-Lab WEP downgrade
+PASS   T12  malicious_single       100202     100202     12   Security mismatch UPB-Corp OPEN
+PASS   T13  malicious_single       100202     100202     12   Security mismatch eduroam WPA1 downgrade
+PASS   T14  malicious_single       100203     100203     5    Channel change authorized AP ch 1 to 6
+PASS   T15  malicious_single       100203     100203     5    Channel change authorized AP ch 6 to 11
+PASS   T16  malicious_single       100203     100203     5    Channel change authorized AP to ch 1
+PASS   T17  malicious_single       100203     100203     5    Channel change authorized AP to ch 48
+PASS   T18  malicious_single       100204     100204     9    Sensor offline heartbeat timeout
+PASS   T19  malicious_single       100204     100204     9    Sensor offline interface down
+PASS   T20  malicious_single       100204     100204     9    Sensor offline process stopped
+PASS   T21  correlation_sustained  100200     100200     7    Sustained deauth burst 1/5 on BB:10
+PASS   T22  correlation_sustained  100200     100200     7    Sustained deauth burst 2/5 on BB:10
+PASS   T23  correlation_sustained  100200     100200     7    Sustained deauth burst 3/5 on BB:10
+PASS   T24  correlation_sustained  100200     100200     7    Sustained deauth burst 4/5 on BB:10
+PASS   T25  correlation_sustained  100210     100210     12   Sustained deauth burst 5/5 triggers 100210
+PASS   T26  correlation_multi      100201     100201     8    Multi-stage A step 1 unknown_bssid on CC:11
+PASS   T27  correlation_multi      100211     100211     13   Multi-stage A step 2 security_mismatch triggers 100211
+PASS   T28  correlation_multi      100203     100203     5    Multi-stage B step 1 channel_change on CC:12
+PASS   T29  correlation_multi      100211     100211     13   Multi-stage B step 2 deauth_flood triggers 100211
+PASS   T30  correlation_negative   100201     100201     8    Negative corr A: 1st unknown_bssid on DD:13
+PASS   T31  correlation_negative   100201     100201     8    Negative corr A: 2nd same event on DD:13 must NOT fire 100211
+PASS   T32  correlation_negative   100201     100201     8    Negative corr B: unknown_bssid on DD:14
+PASS   T33  correlation_negative   100202     100202     12   Negative corr B: mismatch on different BSSID DD:15 must NOT fire 100211
+PASS   T34  benign_heartbeat       no_alert   no_alert   -    Benign sensor heartbeat #1
+PASS   T35  benign_heartbeat       no_alert   no_alert   -    Benign sensor heartbeat #2
+PASS   T36  benign_heartbeat       no_alert   no_alert   -    Benign sensor heartbeat #3
+PASS   T37  benign_heartbeat       no_alert   no_alert   -    Benign sensor heartbeat #4
+PASS   T38  benign_roaming         no_alert   no_alert   -    Benign client roaming disassoc reason 8
+PASS   T39  benign_roaming         no_alert   no_alert   -    Benign client association
+PASS   T40  benign_roaming         no_alert   no_alert   -    Benign scheduled scan OK
+PASS   T41  benign_roaming         no_alert   no_alert   -    Benign authorized AP beacon seen
+PASS   T42  benign_deauth_noise    no_alert   no_alert   -    Benign isolated deauth frame (count=1)
+PASS   T43  benign_deauth_noise    no_alert   no_alert   -    Benign low deauth roaming noise (count=3)
+PASS   T44  benign_deauth_noise    no_alert   no_alert   -    Benign AP client cleanup burst (count=8)
+PASS   T45  benign_deauth_noise    no_alert   no_alert   -    Benign just-below-threshold deauth (count=19)
+PASS   T46  benign_other           no_alert   no_alert   -    Benign unrelated sensor info message
+PASS   T47  benign_other           no_alert   no_alert   -    Benign different program name (non-WIDS_CAP)
+PASS   T48  benign_other           no_alert   no_alert   -    Benign malformed WIDS_CAP line missing event
+---------------------------------------------------------------------------------------------------------
+SUMMARY [AFTER_TUNING_V2]: Total=48 | PASS=48 | FAIL=0 | FalsePositives=0 | FalseNegatives=0 | WrongRule=0 | PassRate=100.0%

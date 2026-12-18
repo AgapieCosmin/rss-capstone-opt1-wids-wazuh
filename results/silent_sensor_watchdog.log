@@ -1,0 +1,5 @@
+[WATCHDOG] Monitoring widsensor-frunzaverde in /var/log/wids-capstone.log (timeout=15s)
+[WATCHDOG] Heartbeat received at t+2.0s -> timer reset
+[WATCHDOG] Heartbeat received at t+5.0s -> timer reset
+[WATCHDOG] SILENCE DETECTED (15.0s without heartbeat) -> emitted sensor_offline
+[WATCHDOG] Line written: Dec 17 19:52:45 widsensor-frunzaverde WIDS_CAP: event=sensor_offline bssid=none ssid=none channel=none count=0 sec=none srcmac=none status=heartbeat_timeout_15s
